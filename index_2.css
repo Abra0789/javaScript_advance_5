@@ -1,0 +1,123 @@
+/* =========================
+   RESET
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+}
+
+/* =========================
+   CUSTOM GRADIENT CONTROL
+   ========================= */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* =========================
+   BODY
+   ========================= */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+}
+
+/* =========================
+   WRAPPER
+   ========================= */
+.card-wrapper {
+  position: relative;
+  background: #0f172a;
+  padding: 3px;
+  border-radius: 18px;
+}
+
+/* 🔥 SMOOTH MOVING GLOW */
+.card-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+
+  background: conic-gradient(
+    from var(--gradient-angle),
+    #00ffff,
+    #ff00ff,
+    #00ffff
+  );
+
+  animation: rotation 6s linear infinite;
+
+  filter: blur(25px);
+  opacity: 0.8;
+
+  z-index: -1;
+}
+
+/* =========================
+   CARD
+   ========================= */
+.typing-card {
+  padding: 40px;
+  border-radius: 15px;
+  width: 400px;
+  text-align: center;
+
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(15px);
+
+  color: #0ff;
+}
+
+/* =========================
+   TEXT
+   ========================= */
+.title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #0ff;
+}
+
+.typing-text {
+  font-size: 20px;
+  min-height: 40px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 20px;
+  background: #0ff;
+  margin-left: 5px;
+  box-shadow: 0 0 10px #0ff;
+  animation: blink 1s infinite;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* =========================
+   ANIMATION
+   ========================= */
+@keyframes rotation {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
